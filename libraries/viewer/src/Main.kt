@@ -1,4 +1,4 @@
-package com.lukaseichberg.fbxviewer
+package viewer
 
 fun main() {
     FBXFileViewer.start()

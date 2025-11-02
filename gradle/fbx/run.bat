@@ -1,0 +1,1 @@
+@echo off && gradlew viewer:desktopJar

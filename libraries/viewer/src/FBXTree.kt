@@ -1,4 +1,4 @@
-package com.lukaseichberg.fbxviewer
+package viewer
 
 import com.lukaseichberg.fbxloader.FBXDataType
 import com.lukaseichberg.fbxloader.FBXFile
@@ -9,12 +9,12 @@ import javax.swing.tree.DefaultMutableTreeNode
 
 object FBXTree {
     fun generate(file: FBXFile): DefaultMutableTreeNode {
-        val rootNode = file.getRootNode()
+        val rootNode = file.rootNode!!
 
         val root = DefaultMutableTreeNode("[FBXFile] " + rootNode.name)
         root.add(DefaultMutableTreeNode("[FBXFileHeader] Kaydara FBX Binary  [0x1A, 0x00] " + file.version))
 
-        val count = rootNode.getNumChildren()
+        val count = rootNode.numChildren
         for (i in 0..<count) {
             root.add(FBXTree.genTreeNode(rootNode.getChild(i), i))
         }
@@ -24,11 +24,11 @@ object FBXTree {
     private fun genTreeNode(node: FBXNode, index: Int): DefaultMutableTreeNode {
         val treeNode = DefaultMutableTreeNode("[FBXNode " + index + "] " + node.name)
 
-        val propertyCount = node.getNumProperties()
+        val propertyCount = node.numProperties
         for (i in 0..<propertyCount) {
             treeNode.add(FBXTree.genTreeProperty(node.getProperty(i), i))
         }
-        val nodeCount = node.getNumChildren()
+        val nodeCount = node.numChildren
         for (i in 0..<nodeCount) {
             treeNode.add(FBXTree.genTreeNode(node.getChild(i), i))
         }
@@ -37,7 +37,7 @@ object FBXTree {
 
     private fun genTreeProperty(property: FBXProperty, index: Int): DefaultMutableTreeNode {
         val treeNode = DefaultMutableTreeNode("[FBXProperty " + index + "] " + getDataString(property))
-        if (property.dataType.isArray() || property.dataType == FBXDataType.RAW) {
+        if (property.dataType.isArray || property.dataType == FBXDataType.RAW) {
             val data = getDataStringArray(property)
             for (d in data!!) {
                 val dataNode = DefaultMutableTreeNode(d)
@@ -65,7 +65,6 @@ object FBXTree {
             FBXDataType.BOOLEAN_ARRAY -> return "boolean[" + (data as BooleanArray).size + "]"
             FBXDataType.STRING -> return "String(" + (data as String).length + "): \"" + data + "\""
             FBXDataType.RAW -> return "RAW(" + (data as ByteArray).size + ")"
-            else -> return null
         }
     }
 
@@ -73,7 +72,7 @@ object FBXTree {
         val dataType = property.dataType
         val data = property.data
 
-        if (!dataType.isArray() && dataType != FBXDataType.RAW) {
+        if (!dataType.isArray && dataType != FBXDataType.RAW) {
             return null
         }
 

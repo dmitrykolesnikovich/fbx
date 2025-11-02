@@ -1,4 +1,4 @@
-package com.lukaseichberg.fbxviewer
+package viewer
 
 import MenuBuilder
 import java.awt.BorderLayout

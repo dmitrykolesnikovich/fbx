@@ -1,4 +1,4 @@
-package com.lukaseichberg.fbxviewer
+package viewer
 
 import com.lukaseichberg.fbxloader.FBXLoader
 import java.awt.event.ActionEvent
