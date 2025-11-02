@@ -77,20 +77,20 @@ object FBXLoader {
 
     private fun getDataBasic(dataType: FBXDataType): Any {
         when (dataType) {
-            FBXDataType.SHORT -> return buffer.getShort()
-            FBXDataType.BOOLEAN -> return byte == 1
-            FBXDataType.INT -> return buffer.getInt()
-            FBXDataType.FLOAT -> return buffer.getFloat()
-            FBXDataType.DOUBLE -> return buffer.getDouble()
-            FBXDataType.LONG -> return buffer.getLong()
+            SHORT -> return buffer.getShort()
+            BOOLEAN -> return byte == 1
+            INT -> return buffer.getInt()
+            FLOAT -> return buffer.getFloat()
+            DOUBLE -> return buffer.getDouble()
+            LONG -> return buffer.getLong()
             else -> error("Unknown basic data type '$dataType'")
         }
     }
 
     private fun getDataSpecial(dataType: FBXDataType): Any {
         when (dataType) {
-            FBXDataType.STRING -> return getString(uInt.toInt())
-            FBXDataType.RAW -> return getBytes(uInt.toInt())
+            STRING -> return getString(uInt.toInt())
+            RAW -> return getBytes(uInt.toInt())
             else -> error("Unknown special data type '$dataType'")
         }
     }
@@ -186,19 +186,19 @@ object FBXLoader {
         get() {
             val dataType: Char = char
             when (dataType) {
-                'Y' -> return FBXDataType.SHORT
-                'C' -> return FBXDataType.BOOLEAN
-                'I' -> return FBXDataType.INT
-                'F' -> return FBXDataType.FLOAT
-                'D' -> return FBXDataType.DOUBLE
-                'L' -> return FBXDataType.LONG
+                'Y' -> return SHORT
+                'C' -> return BOOLEAN
+                'I' -> return INT
+                'F' -> return FLOAT
+                'D' -> return DOUBLE
+                'L' -> return LONG
                 'f' -> return FLOAT_ARRAY
                 'd' -> return DOUBLE_ARRAY
                 'l' -> return LONG_ARRAY
                 'i' -> return INT_ARRAY
                 'b' -> return BOOLEAN_ARRAY
-                'S' -> return FBXDataType.STRING
-                'R' -> return FBXDataType.RAW
+                'S' -> return STRING
+                'R' -> return RAW
                 else -> error("Unknown data type '$dataType'")
             }
         }

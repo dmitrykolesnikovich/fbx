@@ -1,1 +1,1 @@
-@echo off && gradlew viewer:desktopJar
+@echo off && gradlew viewer:desktopJar && java -jar libraries/viewer/out/viewer.jar

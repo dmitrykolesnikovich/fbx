@@ -4,4 +4,4 @@ source {
     include project(":fbx-desktop")
 }
 
-FeatureaManifest(mainCall: "viewer.main()", title: "FBX Viewer")
+FeatureaManifest(mainCall: "viewer.main()", title: "FBX Viewer", resources: ["menu.xml"])

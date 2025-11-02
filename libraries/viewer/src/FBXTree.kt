@@ -8,29 +8,27 @@ import java.util.*
 import javax.swing.tree.DefaultMutableTreeNode
 
 object FBXTree {
+
     fun generate(file: FBXFile): DefaultMutableTreeNode {
         val rootNode = file.rootNode!!
-
         val root = DefaultMutableTreeNode("[FBXFile] " + rootNode.name)
         root.add(DefaultMutableTreeNode("[FBXFileHeader] Kaydara FBX Binary  [0x1A, 0x00] " + file.version))
-
         val count = rootNode.numChildren
         for (i in 0..<count) {
-            root.add(FBXTree.genTreeNode(rootNode.getChild(i), i))
+            root.add(genTreeNode(rootNode.getChild(i), i))
         }
         return root
     }
 
     private fun genTreeNode(node: FBXNode, index: Int): DefaultMutableTreeNode {
         val treeNode = DefaultMutableTreeNode("[FBXNode " + index + "] " + node.name)
-
         val propertyCount = node.numProperties
         for (i in 0..<propertyCount) {
-            treeNode.add(FBXTree.genTreeProperty(node.getProperty(i), i))
+            treeNode.add(genTreeProperty(node.getProperty(i), i))
         }
         val nodeCount = node.numChildren
         for (i in 0..<nodeCount) {
-            treeNode.add(FBXTree.genTreeNode(node.getChild(i), i))
+            treeNode.add(genTreeNode(node.getChild(i), i))
         }
         return treeNode
     }
