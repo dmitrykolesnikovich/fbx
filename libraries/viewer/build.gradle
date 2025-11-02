@@ -1,0 +1,5 @@
+artifact "fbx-viewer-desktop"
+
+source {
+    include project(":fbx-desktop")
+}
